@@ -4,31 +4,33 @@
 
 Built for the OpenAI × NamasteDev Codex Hackathon.
 
+**Live:** [kept-lime.vercel.app](https://kept-lime.vercel.app/) · **Repo:** [github.com/dakshbhardwaj/Kept](https://github.com/dakshbhardwaj/Kept)
+
 ## The problem
 
-Every team has a version of this: someone commits to something in a meeting, and three weeks later nobody remembers it happened. Or worse — someone confidently states something this week that flatly contradicts what they said last week, and it slides by because nobody has the full history loaded in their head. Meeting notes and AI summarizers only ever look at *one* meeting at a time. Nothing holds the thread across meetings.
+Someone commits to something in a meeting, and three weeks later nobody remembers it happened. Or someone confidently says something this week that contradicts what they said last week, and it slides by because nobody has the full history in their head. Meeting notes and AI summarizers only ever look at one meeting at a time — nothing holds the thread across meetings.
 
 ## What Kept does
 
-Kept ingests your meeting transcripts one at a time and keeps a persistent **claim ledger** across all of them. Every time a new transcript comes in, it doesn't just summarize that meeting — it re-reasons across your **entire history** and surfaces:
+Kept reads your meeting transcripts one at a time and keeps a persistent **claim ledger** across all of them. Each time a new transcript comes in, it re-checks your entire history and surfaces:
 
 - **Broken promises** — commitments whose deadline has clearly passed with no confirmation they were ever done, and nobody brought it up again.
 - **Contradictions** — two statements, possibly weeks apart, that cannot both be true.
 - **Still open** — commitments that are pending but not yet overdue, so nothing falls through the cracks silently.
-- **Kept promises** — commitments a later meeting actually confirms were fulfilled (so it's not just bad news).
+- **Kept promises** — commitments a later meeting confirms actually got done.
 
-Every finding comes with **receipts**: the exact quotes and dates it's drawn from, so nothing is asserted without evidence.
+Every finding comes with **receipts**: the exact quote and date it's drawn from.
 
-There's also **Ask Kept**, a chat box that answers questions strictly grounded in the claim ledger ("what did we decide about billing?") and always cites which meeting it's drawing from.
+There's also **Ask Kept**, a chat box that answers questions grounded in the claim ledger ("what did we decide about billing?") and always says which meeting it's pulling from.
 
 ## Why this is an agent, not a wrapper
 
-This is a genuinely two-step reasoning pipeline with persistent memory, not a single prompt/response:
+It's a two-step pipeline with persistent memory:
 
-1. **Extraction** — a structured-output call reads *only* the newest transcript and pulls out atomic claims (commitments, status updates, decisions), each with a type, owner, deadline, topic, and verbatim quote.
-2. **Cross-reference** — a second call is handed the **entire claim ledger** (every claim from every prior meeting, chronologically indexed) and asked to reason about relationships between claims that may be weeks apart — not just what's new. This is the step that catches a contradiction between meeting 2 and meeting 5, or a promise from meeting 1 that nobody ever followed up on.
+1. **Extraction** — a structured-output call reads the newest transcript and pulls out atomic claims (commitments, status updates, decisions), each with a type, owner, deadline, topic, and verbatim quote.
+2. **Cross-reference** — a second call gets handed the **entire claim ledger** (every claim from every prior meeting, in order) and reasons about how claims relate, even weeks apart. This is the step that catches a contradiction between meeting 2 and meeting 5, or a promise from meeting 1 nobody followed up on.
 
-Findings are recomputed against the full history on every new meeting, so the model's understanding evolves as more context arrives — the same way a person who was in every single meeting would reason about it, and a single-summary tool never could.
+Findings get recomputed against the full history on every new meeting, so the picture stays current as more meetings come in — closer to how someone who sat in on every meeting would reason about it.
 
 ## Try it
 
